@@ -23,7 +23,7 @@
 - Автор и адаптация под Sirus Reborn: **Qblolz (Qb)** — Discord: `qblolz`.
 - Сохранённые переменные: `BigAurasDB`.
 
-## ?????????
+## Скриншоты
 
-![BigAuras ? ?????????](screenshots/bigauras-units.png)
+![BigAuras — настройки](screenshots/bigauras-units.png)
 
