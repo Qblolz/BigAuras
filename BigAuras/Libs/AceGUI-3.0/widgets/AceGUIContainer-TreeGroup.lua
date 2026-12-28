@@ -231,7 +231,7 @@ local function OnScrollValueChanged(frame, value)
 	if frame.obj.noupdate then return end
 	local self = frame.obj
 	local status = self.status or self.localstatus
-	status.scrollvalue = value
+	status.scrollvalue = floor(tonumber(value) or 0)
 	self:RefreshTree()
 	AceGUI:ClearFocus()
 end
@@ -416,6 +416,10 @@ local methods = {
 
 		local first, last
 
+		-- Scrollbar values can be fractional after UI scaling; table indices
+		-- must be integers or lines[i] becomes nil.
+		status.scrollvalue = floor(tonumber(status.scrollvalue) or 0)
+
 		if numlines <= maxlines then
 			--the whole tree fits in the frame
 			status.scrollvalue = 0
@@ -431,8 +435,11 @@ local methods = {
 				status.scrollvalue = numlines - maxlines
 				self.scrollbar:SetValue(status.scrollvalue)
 			end
+			if status.scrollvalue < 0 then
+				status.scrollvalue = 0
+			end
 			self.noupdate = nil
-			first, last = status.scrollvalue+1, status.scrollvalue + maxlines
+			first, last = status.scrollvalue + 1, status.scrollvalue + maxlines
 		end
 
 		local buttonnum = 1

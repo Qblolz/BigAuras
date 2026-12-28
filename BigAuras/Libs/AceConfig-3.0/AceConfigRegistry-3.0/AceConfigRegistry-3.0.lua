@@ -89,7 +89,9 @@ local basekeys={
 	set=optmethodfalse,
 	func=optmethodfalse,
 	arg={["*"]=true},
-	width=optstring,
+	width=optmethodnumber,
+	sorting=optmethodtable,
+	dialogControl=optstring,
 }
 
 local typedkeys={

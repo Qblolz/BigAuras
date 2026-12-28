@@ -33,440 +33,393 @@ BigAurasSpells.spells = {
     --totalImmunity
         [642] = {category = "totalImmunity",priority = 1},
         [45438] = {category = "totalImmunity",priority = 1},
-            [115760] = {parent = 45438},
-        [46924] = {category = "totalImmunity",priority = 1},
-        [110617] = {category = "totalImmunity",priority = 1},
-        [110696] = {category = "totalImmunity",priority = 1},
-        [110700] = {category = "totalImmunity",priority = 1},
-        [110715] = {category = "totalImmunity",priority = 1},
-        [115018] = {category = "totalImmunity",priority = 1},
-        [148467] = {category = "totalImmunity",priority = 1},
-            [19263] = {parent = 148467},
 
 
     --immunity
-        [8178] = {category = "immunity",priority = 1},
-        [23920] = {category = "immunity",priority = 1},
-            [43443] = {parent = 23920},
-            [114028] = {parent = 23920},
-        [31224] = {category = "immunity",priority = 1},
+        [19263] = {category = "immunity",priority = 1},
+        [46924] = {category = "immunity",priority = 1},
+        [48707] = {category = "immunity",priority = 1},
         [34692] = {category = "immunity",priority = 1},
             [34471] = {parent = 34692},
-        [48707] = {category = "immunity",priority = 1},
-        [110570] = {category = "immunity",priority = 1},
-        [110788] = {category = "immunity",priority = 1},
-        [113002] = {category = "immunity",priority = 1},
-        [114239] = {category = "immunity",priority = 1},
-        [131523] = {category = "immunity",priority = 1},
-            [115176] = {parent = 131523},
+        [31224] = {category = "immunity",priority = 1},
+        [316243] = {category = "immunity",priority = 1},
+        [316271] = {category = "immunity",priority = 1},
+        [316294] = {category = "immunity",priority = 1},
+        [316372] = {category = "immunity",priority = 1},
+        [316405] = {category = "immunity",priority = 1},
+        [316413] = {category = "immunity",priority = 1},
+        [23920] = {category = "immunity",priority = 1},
+            [43443] = {parent = 23920},
+            [59725] = {parent = 23920},
+        [374992] = {category = "immunity",priority = 1}, -- fear immunity
 
 
     --crowdControl
-        [99] = {category = "crowdControl",priority = 1},
-        [118] = {category = "crowdControl",priority = 1},
-            [28271] = {parent = 118},
-            [28272] = {parent = 118},
-            [61025] = {parent = 118},
-            [61305] = {parent = 118},
-            [61721] = {parent = 118},
-            [61780] = {parent = 118},
-            [71319] = {parent = 118},
-            [126819] = {parent = 118},
-        [408] = {category = "crowdControl",priority = 1},
-        [605] = {category = "crowdControl",priority = 1},
-        [710] = {category = "crowdControl",priority = 1},
-        [853] = {category = "crowdControl",priority = 1},
-            [105593] = {parent = 853},
-        [1330] = {category = "crowdControl",priority = 1},
-        [1513] = {category = "crowdControl",priority = 1},
-        [1766] = {category = "crowdControl",priority = 1},
-        [1776] = {category = "crowdControl",priority = 1},
-        [1833] = {category = "crowdControl",priority = 1},
-        [2094] = {category = "crowdControl",priority = 1},
-        [2139] = {category = "crowdControl",priority = 1},
-        [2637] = {category = "crowdControl",priority = 1},
-        [3355] = {category = "crowdControl",priority = 1},
-        [5211] = {category = "crowdControl",priority = 1},
-        [5484] = {category = "crowdControl",priority = 1},
-        [6358] = {category = "crowdControl",priority = 1},
-            [115268] = {parent = 6358},
-            [132412] = {parent = 6358},
-        [6552] = {category = "crowdControl",priority = 1},
-        [6770] = {category = "crowdControl",priority = 1},
-        [6789] = {category = "crowdControl",priority = 1},
-        [7922] = {category = "crowdControl",priority = 1},
-        [11444] = {category = "crowdControl",priority = 1},
-            [9484] = {parent = 11444},
-        [12562] = {category = "crowdControl",priority = 1},
-        [13327] = {category = "crowdControl",priority = 1},
-        [13704] = {category = "crowdControl",priority = 1},
-            [8122] = {parent = 13704},
-        [15487] = {category = "crowdControl",priority = 1},
-        [18498] = {category = "crowdControl",priority = 1},
-        [19386] = {category = "crowdControl",priority = 1},
-        [19503] = {category = "crowdControl",priority = 1},
-        [19769] = {category = "crowdControl",priority = 1},
-        [19784] = {category = "crowdControl",priority = 1},
-        [19821] = {category = "crowdControl",priority = 1},
-        [20066] = {category = "crowdControl",priority = 1},
-        [20170] = {category = "crowdControl",priority = 1},
-        [20511] = {category = "crowdControl",priority = 1},
-            [5246] = {parent = 20511},
-        [20549] = {category = "crowdControl",priority = 1},
-        [22570] = {category = "crowdControl",priority = 1},
-        [22703] = {category = "crowdControl",priority = 1},
-        [24394] = {category = "crowdControl",priority = 1},
-            [19577] = {parent = 24394},
-        [26090] = {category = "crowdControl",priority = 1},
-        [26679] = {category = "crowdControl",priority = 1},
-        [30153] = {category = "crowdControl",priority = 1},
-        [30216] = {category = "crowdControl",priority = 1},
-        [30283] = {category = "crowdControl",priority = 1},
-            [47846] = {parent = 30283},
-        [30461] = {category = "crowdControl",priority = 1},
-        [31117] = {category = "crowdControl",priority = 1},
-        [31661] = {category = "crowdControl",priority = 1},
-        [31935] = {category = "crowdControl",priority = 1},
-        [33786] = {category = "crowdControl",priority = 1},
-        [34490] = {category = "crowdControl",priority = 1},
-        [44572] = {category = "crowdControl",priority = 1},
-        [47476] = {category = "crowdControl",priority = 1},
-        [47528] = {category = "crowdControl",priority = 1},
-        [50318] = {category = "crowdControl",priority = 1},
-        [50479] = {category = "crowdControl",priority = 1},
-        [50519] = {category = "crowdControl",priority = 1},
-        [51514] = {category = "crowdControl",priority = 1},
-        [51722] = {category = "crowdControl",priority = 1},
-        [54785] = {category = "crowdControl",priority = 1},
-        [54786] = {category = "crowdControl",priority = 1},
-        [55021] = {category = "crowdControl",priority = 1},
-        [56626] = {category = "crowdControl",priority = 1},
-        [57994] = {category = "crowdControl",priority = 1},
-        [63529] = {category = "crowdControl",priority = 1},
-        [64044] = {category = "crowdControl",priority = 1},
-        [64058] = {category = "crowdControl",priority = 1},
-        [67769] = {category = "crowdControl",priority = 1},
-            [30217] = {parent = 67769},
-            [67890] = {parent = 67769},
-        [76780] = {category = "crowdControl",priority = 1},
-        [77505] = {category = "crowdControl",priority = 1},
-        [82691] = {category = "crowdControl",priority = 1},
-        [87204] = {category = "crowdControl",priority = 1},
-        [88611] = {category = "crowdControl",priority = 1},
-        [88625] = {category = "crowdControl",priority = 1},
-        [89637] = {category = "crowdControl",priority = 1},
-        [89766] = {category = "crowdControl",priority = 1},
-        [90337] = {category = "crowdControl",priority = 1},
-        [91644] = {category = "crowdControl",priority = 1},
-            [50541] = {parent = 91644},
-        [91797] = {category = "crowdControl",priority = 1},
-        [91800] = {category = "crowdControl",priority = 1},
-            [47481] = {parent = 91800},
-        [91802] = {category = "crowdControl",priority = 1},
-        [93985] = {category = "crowdControl",priority = 1},
-        [96201] = {category = "crowdControl",priority = 1},
-        [96231] = {category = "crowdControl",priority = 1},
-        [97547] = {category = "crowdControl",priority = 1},
-            [81261] = {parent = 97547},
-        [102051] = {category = "crowdControl",priority = 1},
-        [102060] = {category = "crowdControl",priority = 1},
-        [102355] = {category = "crowdControl",priority = 1},
-        [102546] = {category = "crowdControl",priority = 1},
-            [9005] = {parent = 102546},
-        [102795] = {category = "crowdControl",priority = 1},
-        [104045] = {category = "crowdControl",priority = 1},
-        [107079] = {category = "crowdControl",priority = 1},
-        [108194] = {category = "crowdControl",priority = 1},
-        [110698] = {category = "crowdControl",priority = 1},
-        [113004] = {category = "crowdControl",priority = 1},
-        [113056] = {category = "crowdControl",priority = 1},
-        [113287] = {category = "crowdControl",priority = 1},
-        [113288] = {category = "crowdControl",priority = 1},
-        [113506] = {category = "crowdControl",priority = 1},
-        [113792] = {category = "crowdControl",priority = 1},
-        [113801] = {category = "crowdControl",priority = 1},
-        [113953] = {category = "crowdControl",priority = 1},
-        [114238] = {category = "crowdControl",priority = 1},
-        [115001] = {category = "crowdControl",priority = 1},
-        [115078] = {category = "crowdControl",priority = 1},
-        [115750] = {category = "crowdControl",priority = 1},
-            [105421] = {parent = 115750},
-            [115752] = {parent = 115750},
-        [115781] = {category = "crowdControl",priority = 1},
-        [115782] = {category = "crowdControl",priority = 1},
-        [116705] = {category = "crowdControl",priority = 1},
-        [117368] = {category = "crowdControl",priority = 1},
-        [117526] = {category = "crowdControl",priority = 1},
-        [118093] = {category = "crowdControl",priority = 1},
-            [676] = {parent = 118093},
-        [118345] = {category = "crowdControl",priority = 1},
-        [118699] = {category = "crowdControl",priority = 1},
-            [5782] = {parent = 118699},
-            [30002] = {parent = 118699},
-            [130616] = {parent = 118699},
-        [118895] = {category = "crowdControl",priority = 1},
-        [118905] = {category = "crowdControl",priority = 1},
-        [119072] = {category = "crowdControl",priority = 1},
-            [2812] = {parent = 119072},
-        [119381] = {category = "crowdControl",priority = 1},
-        [119392] = {category = "crowdControl",priority = 1},
-        [120086] = {category = "crowdControl",priority = 1},
-        [123393] = {category = "crowdControl",priority = 1},
-        [126246] = {category = "crowdControl",priority = 1},
-        [126355] = {category = "crowdControl",priority = 1},
-        [126423] = {category = "crowdControl",priority = 1},
-        [126451] = {category = "crowdControl",priority = 1},
-        [126458] = {category = "crowdControl",priority = 1},
-        [127361] = {category = "crowdControl",priority = 1},
-        [129597] = {category = "crowdControl",priority = 1},
-            [25046] = {parent = 129597},
-            [28730] = {parent = 129597},
-            [50613] = {parent = 129597},
-            [69179] = {parent = 129597},
-            [80483] = {parent = 129597},
-        [132168] = {category = "crowdControl",priority = 1},
-            [46968] = {parent = 132168},
-        [132169] = {category = "crowdControl",priority = 1},
-            [107570] = {parent = 132169},
-        [132409] = {category = "crowdControl",priority = 1},
-            [19647] = {parent = 132409},
-            [24259] = {parent = 132409},
-        [137143] = {category = "crowdControl",priority = 1},
-        [137460] = {category = "crowdControl",priority = 1},
-        [137461] = {category = "crowdControl",priority = 1},
-        [145067] = {category = "crowdControl",priority = 1},
-            [10326] = {parent = 145067},
-        [147362] = {category = "crowdControl",priority = 1},
-
+        [49012] = {category = "crowdControl",priority = 1},
+            [19386] = {parent = 49012},
+            [24132] = {parent = 49012},
+            [24133] = {parent = 49012},
+            [27068] = {parent = 49012},
+            [49011] = {parent = 49012},
+            [49011] = {parent = 49012},
+        [47481]= {category = "crowdControl",priority = 1},	-- Gnaw (Ghoul)
+        [51209]= {category = "crowdControl",priority = 1},	-- Hungering Cold
+        [8983]= {category = "crowdControl",priority = 1},	    -- Druid feral bash
+            [5211] = {parent = 8983},
+            [6798] = {parent = 8983},
+        [58861]= {category = "crowdControl",priority = 1},    -- Bash (also Shaman Spirit Wolf ability)
+        [33786]= {category = "crowdControl",priority = 1},	-- Cyclone
+        [18658]= {category = "crowdControl",priority = 1},	-- Hibernate (works against Druids in most forms and Shamans using Ghost Wolf)
+            [2637] = {parent = 18658},
+            [18657] = {parent = 18658},
+        [49802]= {category = "crowdControl",priority = 1},	-- Maim
+            [22570] = {parent = 49802},
+        [49803]= {category = "crowdControl",priority = 1},	-- Pounce
+            [9005] = {parent = 49803},
+            [9823] = {parent = 49803},
+            [9827] = {parent = 49803},
+            [27006] = {parent = 49803},
+        [14309]= {category = "crowdControl",priority = 1},	-- Freezing Trap Effect
+            [3355] = {parent = 14309},
+            [14308] = {parent = 14309},
+            [60210] = {parent = 14309},
+        [24394]= {category = "crowdControl",priority = 1},	-- Intimidation
+        [14327]= {category = "crowdControl",priority = 1},	-- Scare Beast (works against Druids in most forms and Shamans using Ghost Wolf)
+            [1513] = {parent = 4327},
+            [14326] = {parent = 14327},
+        [19503]= {category = "crowdControl",priority = 1},	-- Scatter Shot
+        [53568]= {category = "crowdControl",priority = 1},	-- Sonic Blast (Bat)
+            [50519] = {parent = 53568},
+            [53564] = {parent = 53568},
+            [53565] = {parent = 53568},
+            [53566] = {parent = 53568},
+            [53567] = {parent = 53568},
+        [53562]= {category = "crowdControl",priority = 1},	-- Ravage (Ravager)
+        [44572]= {category = "crowdControl",priority = 1},	-- Deep Freeze
+        [42950]= {category = "crowdControl",priority = 1},	-- Dragon's Breath
+            [31661] = {parent = 42950}, -- Dragon's Breath
+            [33041] = {parent = 42950}, -- Dragon's Breath
+            [33042] = {parent = 42950}, -- Dragon's Breath
+            [33043] = {parent = 42950}, -- Dragon's Breath
+            [42949] = {parent = 42950}, -- Dragon's Breath
+        [12355]= {category = "crowdControl",priority = 1},	-- Impact
+        [118]= {category = "crowdControl",priority = 1},	    -- Polymorph
+            [12824] = {parent = 118},	-- Polymorph (sheep)
+            [12825] = {parent = 118},	-- Polymorph (sheep)
+            [12826] = {parent = 118},	-- Polymorph (sheep)
+            [28271] = {parent = 118},	-- Polymorph (turtle)
+            [61721] = {parent = 118},	-- Polymorph (rabbit)
+            [61305] = {parent = 118},	-- Polymorph (cat)
+            [61025] = {parent = 118},	-- Polymorph (snake)
+            [61780] = {parent = 118},	-- Polymorph (turkey)
+            [71319] = {parent = 118},	-- Polymorph (turkey)
+            [28272] = {parent = 118},	-- Polymorph (pig)
+        [10308]= {category = "crowdControl",priority = 1},	-- Hammer of Justice
+            [853] = {parent = 10308},
+            [5588] = {parent = 10308},
+            [5589] = {parent = 10308},
+        [48817]= {category = "crowdControl",priority = 1},	-- Holy Wrath (works against Warlocks using Metamorphasis and Death Knights using Lichborne)
+            [2812] = {parent = 48817},
+            [10318] = {parent = 48817},
+            [27139] = {parent = 48817},
+            [48816] = {parent = 48817},
+        [20066]= {category = "crowdControl",priority = 1},	-- Repentance
+        [20170]= {category = "crowdControl",priority = 1},	-- Stun (Seal of Justice proc)
+        [10326]= {category = "crowdControl",priority = 1},	-- Turn Evil (works against Warlocks using Metamorphasis and Death Knights using Lichborne)
+        [605]= {category = "crowdControl",priority = 1},	-- Mind Control
+        [64044]= {category = "crowdControl",priority = 1},	-- Psychic Horror
+        [10890]= {category = "crowdControl",priority = 1},	-- Psychic Scream
+            [8122] = {parent = 10890},
+            [8124] = {parent = 10890},
+            [10888] = {parent = 10890},
+        [10955]= {category = "crowdControl",priority = 1},	-- Shackle Undead (works against Death Knights using Lichborne)
+            [9484] = {parent = 10955},
+            [9485] = {parent = 10955},
+        [2094]= {category = "crowdControl",priority = 1},	-- Blind
+        [1833]= {category = "crowdControl",priority = 1},	-- Cheap Shot
+        [1776]= {category = "crowdControl",priority = 1},	-- Gouge
+        [8643]= {category = "crowdControl",priority = 1},	-- Kidney Shot
+            [408] = {parent = 8643},
+        [51724]= {category = "crowdControl",priority = 1},	-- Sap
+            [6770] = {parent = 51724},
+            [2070] = {parent = 51724},
+            [11297] = {parent = 51724},
+        [39796]= {category = "crowdControl",priority = 1},	-- Stoneclaw Stun
+        [51514]= {category = "crowdControl",priority = 1},	-- Hex
+        [18647]= {category = "crowdControl",priority = 1},	-- Banish (works against Warlocks using Metamorphasis and Druids using Tree Form)
+            [710] = {parent = 18647},
+        [47860]= {category = "crowdControl",priority = 1},	-- Death Coil
+            [6789] = {parent = 47860},
+            [17925] = {parent = 47860},
+            [17926] = {parent = 47860},
+            [27223] = {parent = 47860},
+            [47859] = {parent = 47860},
+        [6215]= {category = "crowdControl",priority = 1},	-- Fear
+            [5782] = {parent = 6215},
+            [6213] = {parent = 6215},
+        [17928]= {category = "crowdControl",priority = 1},	-- Howl of Terror
+            [5484] = {parent = 17928},
+        [6358]= {category = "crowdControl",priority = 1},	-- Seduction (Succubus)
+        [47847]= {category = "crowdControl",priority = 1},	-- Shadowfury
+            [30283] = {parent = 47847},
+            [30413] = {parent = 47847},
+            [30414] = {parent = 47847},
+            [47846] = {parent = 47847},
+        [7922]= {category = "crowdControl",priority = 1},	-- Charge Stun
+        [20253]= {category = "crowdControl",priority = 1},	-- Intercept Stun (Warrior)
+        [12809]= {category = "crowdControl",priority = 1},	-- Concussion Blow
+        [25274]= {category = "crowdControl",priority = 1},	-- Intercept (also Warlock Felguard ability)
+            [30153] = {parent = 25274},
+            [30195] = {parent = 25274},
+            [30197] = {parent = 25274},
+            [47995] = {parent = 25274},
+        [5246]= {category = "crowdControl",priority = 1},		-- Intimidating Shout
+            [20511] = {parent = 5246},
+        [12798]= {category = "crowdControl",priority = 1},	-- Revenge Stun
+        [46968]= {category = "crowdControl",priority = 1},	-- Shockwave
+        [30217]= {category = "crowdControl",priority = 1},	-- Adamantite Grenade
+            [67769] = {parent = 30217},
+            [67890] = {parent = 30217},
+        [67769]= {category = "crowdControl",priority = 1},	-- Cobalt Frag Bomb
+        [30216]= {category = "crowdControl",priority = 1},	-- Fel Iron Bomb
+        [316386]= {category = "crowdControl",priority = 1},	-- War Stomp
+            -- Silences
+        [47476]= {category = "crowdControl",priority = 1},	-- Strangulate
+        [34490]= {category = "crowdControl",priority = 1},	-- Silencing Shot
+        [55021]= {category = "crowdControl",priority = 1},	-- Silenced - Improved Counterspell
+            [18469] = {parent = 55021},
+        [63529]= {category = "crowdControl",priority = 1},	-- Shield of the Templar
+        [15487]= {category = "crowdControl",priority = 1},	-- Silence
+        [1330] = {category = "crowdControl",priority = 1},	-- Garrote - Silence
+        [18425]= {category = "crowdControl",priority = 1},	-- Silenced - Improved Kick
+        [24259]= {category = "crowdControl",priority = 1},	-- Spell Lock (Felhunter)
+        [18498]= {category = "crowdControl",priority = 1},	-- Silenced - Gag Order
+        [54785]= {category = "crowdControl",priority = 1},  -- Demon Charge
+        [375039]= {category = "crowdControl",priority = 1},	-- stun
+        [374994]= {category = "crowdControl",priority = 1},	-- stun
+        [375010]= {category = "crowdControl",priority = 1},	-- stun
+        [316421]= {category = "crowdControl",priority = 1},	-- Arcane Torrent
+            [302387] = {parent = 316421},
+            [316418] = {parent = 316421},
+            [316419] = {parent = 316421},
+            [316420] = {parent = 316421},
+            [375001] = {parent = 316421},
 
     --defensive
-        [17] = {category = "defensive",priority = 1},
-        [136] = {category = "defensive",priority = 1},
-        [498] = {category = "defensive",priority = 1},
-        [586] = {category = "defensive",priority = 1},
-        [871] = {category = "defensive",priority = 1},
-        [1022] = {category = "defensive",priority = 1},
-        [1044] = {category = "defensive",priority = 1},
-        [1463] = {category = "defensive",priority = 1},
-        [1966] = {category = "defensive",priority = 1},
-        [2565] = {category = "defensive",priority = 1},
-        [5277] = {category = "defensive",priority = 1},
-        [5384] = {category = "defensive",priority = 1},
-        [6346] = {category = "defensive",priority = 1},
-        [6940] = {category = "defensive",priority = 1},
-        [11426] = {category = "defensive",priority = 1},
-        [12975] = {category = "defensive",priority = 1},
-        [16689] = {category = "defensive",priority = 1},
-        [20707] = {category = "defensive",priority = 1},
-        [22812] = {category = "defensive",priority = 1},
-        [22842] = {category = "defensive",priority = 1},
-        [27827] = {category = "defensive",priority = 1},
-        [30823] = {category = "defensive",priority = 1},
-        [31821] = {category = "defensive",priority = 1},
-        [31850] = {category = "defensive",priority = 1},
-        [33206] = {category = "defensive",priority = 1},
-        [45182] = {category = "defensive",priority = 1},
-        [47585] = {category = "defensive",priority = 1},
-        [47788] = {category = "defensive",priority = 1},
-        [48792] = {category = "defensive",priority = 1},
-        [49222] = {category = "defensive",priority = 1},
-        [51755] = {category = "defensive",priority = 1},
-        [53480] = {category = "defensive",priority = 1},
-        [53563] = {category = "defensive",priority = 1},
-        [54428] = {category = "defensive",priority = 1},
-        [55233] = {category = "defensive",priority = 1},
-        [55694] = {category = "defensive",priority = 1},
-        [61336] = {category = "defensive",priority = 1},
-        [62305] = {category = "defensive",priority = 1},
-            [54216] = {parent = 62305},
-        [64205] = {category = "defensive",priority = 1},
-        [64843] = {category = "defensive",priority = 1},
-        [64901] = {category = "defensive",priority = 1},
-        [64904] = {category = "defensive",priority = 1},
-        [74001] = {category = "defensive",priority = 1},
-        [81700] = {category = "defensive",priority = 1},
-        [81782] = {category = "defensive",priority = 1},
-        [86659] = {category = "defensive",priority = 1},
-        [96267] = {category = "defensive",priority = 1},
-        [97463] = {category = "defensive",priority = 1},
-            [97462] = {parent = 97463},
-        [98008] = {category = "defensive",priority = 1},
-            [98007] = {parent = 98008},
-        [102342] = {category = "defensive",priority = 1},
-        [104773] = {category = "defensive",priority = 1},
-        [106922] = {category = "defensive",priority = 1},
-        [108271] = {category = "defensive",priority = 1},
-        [108281] = {category = "defensive",priority = 1},
-        [108292] = {category = "defensive",priority = 1},
-            [108291] = {parent = 108292},
-            [108293] = {parent = 108292},
-            [108294] = {parent = 108292},
-        [108416] = {category = "defensive",priority = 1},
-        [110575] = {category = "defensive",priority = 1},
-        [110597] = {category = "defensive",priority = 1},
-        [110717] = {category = "defensive",priority = 1},
-        [110791] = {category = "defensive",priority = 1},
-        [110913] = {category = "defensive",priority = 1},
-        [111397] = {category = "defensive",priority = 1},
-        [113072] = {category = "defensive",priority = 1},
-        [113075] = {category = "defensive",priority = 1},
-        [113278] = {category = "defensive",priority = 1},
-        [113306] = {category = "defensive",priority = 1},
-        [113613] = {category = "defensive",priority = 1},
-        [114018] = {category = "defensive",priority = 1},
-        [114029] = {category = "defensive",priority = 1},
-        [114030] = {category = "defensive",priority = 1},
-        [114050] = {category = "defensive",priority = 1},
-            [114051] = {parent = 114050},
-            [114052] = {parent = 114050},
-        [114893] = {category = "defensive",priority = 1},
-        [114896] = {category = "defensive",priority = 1},
-        [115295] = {category = "defensive",priority = 1},
-        [115308] = {category = "defensive",priority = 1},
-        [115610] = {category = "defensive",priority = 1},
-        [116849] = {category = "defensive",priority = 1},
-        [118038] = {category = "defensive",priority = 1},
-        [120954] = {category = "defensive",priority = 1},
-        [122278] = {category = "defensive",priority = 1},
-        [122285] = {category = "defensive",priority = 1},
-        [122286] = {category = "defensive",priority = 1},
-        [122291] = {category = "defensive",priority = 1},
-        [122292] = {category = "defensive",priority = 1},
-        [122470] = {category = "defensive",priority = 1},
-        [122783] = {category = "defensive",priority = 1},
-        [126456] = {category = "defensive",priority = 1},
-        [132158] = {category = "defensive",priority = 1},
-            [16188] = {parent = 132158},
-        [132402] = {category = "defensive",priority = 1},
-        [137562] = {category = "defensive",priority = 1},
-        [140023] = {category = "defensive",priority = 1},
-        [145629] = {category = "defensive",priority = 1},
-            [50461] = {parent = 145629},
-            [51052] = {parent = 145629},
-        [147833] = {category = "defensive",priority = 1},
-            [3411] = {parent = 147833},
-            [34784] = {parent = 147833},
+        [66] = {category = "defensive",priority = 1},    -- Invisibility(mage)
+            [32612] = {parent = 66},
+        [18708] = {category = "defensive",priority = 1}, -- Fel Domination
+        [12975] = {category = "defensive",priority = 1}, -- Last Stand
+        [48792] = {category = "defensive",priority = 1}, -- Ice bound
+        [2565] = {category = "defensive",priority = 1}, -- Shield Block
+        [20230] = {category = "defensive",priority = 1}, -- Retaliation
+        [47585] = {category = "defensive",priority = 1}, -- Dispersion
+        [55198] = {category = "defensive",priority = 1}, -- Tidal Force
+        [48066] = {category = "defensive",priority = 1}, -- Power Word: Shield
+            [17] = {parent = 48066},
+            [592] = {parent = 48066},
+            [600] = {parent = 48066},
+            [3747] = {parent = 48066},
+            [6065] = {parent = 48066},
+            [6066] = {parent = 48066},
+            [10898] = {parent = 48066},
+            [10899] = {parent = 48066},
+            [10900] = {parent = 48066},
+            [10901] = {parent = 48066},
+            [25217] = {parent = 48066},
+            [25218] = {parent = 48066},
+            [48065] = {parent = 48066},
+        [20216] = {category = "defensive",priority = 1}, -- Divine Favor
+        [53659] = {category = "defensive",priority = 1}, -- Sacred Cleansing
+        [49039] = {category = "defensive",priority = 1}, -- Lichborne
+        [3411] = {category = "defensive",priority = 1}, -- Intervene
+        [54748] = {category = "defensive",priority = 1}, -- Burning Determination
+        [55694] = {category = "defensive",priority = 1}, -- Enraged Regeneration
+        [16188] = {category = "defensive",priority = 1}, -- Nature's Swiftness
+        [26669] = {category = "defensive",priority = 1}, -- Evasion
+            [5277] = {parent =26669},
+        [8178] = {category = "defensive",priority = 1},  -- Grounding Totem Effect
+        [33206] = {category = "defensive",priority = 1}, -- Pain Suppression
+        [10060] = {category = "defensive",priority = 1}, -- Power Infusion
+        [47788] = {category = "defensive",priority = 1}, -- Guardian Spirit
+        [43039] = {category = "defensive",priority = 1}, -- Ice Barrier
+            [11426] = {parent =43039},
+            [13031] = {parent =43039},
+            [13032] = {parent =43039},
+            [13033] = {parent =43039},
+            [27134] = {parent =43039},
+            [33405] = {parent =43039},
+            [43038] = {parent =43039},
+        [43020] = {category = "defensive",priority = 1}, -- Mana Shield
+            [1463] = {parent =43020},
+            [8494] = {parent =43020},
+            [8495] = {parent =43020},
+            [10191] = {parent =43020},
+            [10192] = {parent =43020},
+            [10193] = {parent =43020},
+            [27131] = {parent =43020},
+            [43019] = {parent =43020},
+        [43012] = {category = "defensive",priority = 1}, -- Frost Ward
+            [6143] = {parent =43012},
+            [8461] = {parent =43012},
+            [8462] = {parent =43012},
+            [10177] = {parent =43012},
+            [28609] = {parent =43012},
+            [32796] = {parent =43012},
+        [43010] = {category = "defensive",priority = 1}, -- Fire Ward
+            [543] = {parent =43010},
+            [8457] = {parent =43010},
+            [8458] = {parent =43010},
+            [10223] = {parent =43010},
+            [10225] = {parent =43010},
+            [27128] = {parent =43010},
+        [58597] = {category = "defensive",priority = 1}, -- Sacred Shield
+        [53563] = {category = "defensive",priority = 1}, -- Beacon of Light
+        [54428] = {category = "defensive",priority = 1}, -- Divine Plea
+        [498] = {category = "defensive",priority = 1}, -- Divine Protection
+        [871] = {category = "defensive",priority = 1}, -- ShieldWall
+        [64205] = {category = "defensive",priority = 1}, -- Divine Sacrifice
+        [1044] = {category = "defensive",priority = 1}, -- Hand of Freedom
+        [6940] = {category = "defensive",priority = 1}, -- Hand of Sacrifice
+        [10278] = {category = "defensive",priority = 1}, -- Hand of Protection
+            [1022] = {parent =10278},
+            [5599] = {parent =10278},
+        [51052] = {category = "defensive",priority = 1}, -- Anti-Magic Zone
+            [50461] = {parent = 51052},
+        [49222] = {category = "defensive",priority = 1}, -- Bone Shield
+        [55233] = {category = "defensive",priority = 1}, -- Vampiric Blood
+        [29166] = {category = "defensive",priority = 1}, -- Innervate
+        [22842] = {category = "defensive",priority = 1}, -- Frenzied Regeneration
+        [22812] = {category = "defensive",priority = 1}, -- Barkskin
+        [374997] = {category = "defensive",priority = 1}, -- Magic shield
+        [375020] = {category = "defensive",priority = 1}, -- heal
+        [374999] = {category = "defensive",priority = 1}, -- ?
+        [375016] = {category = "defensive",priority = 1}, -- ?
+        [375019] = {category = "defensive",priority = 1}, -- slow reduce
 
 
     --offensive
-        [66] = {category = "offensive",priority = 1},
-            [32612] = {parent = 66},
-            [110959] = {parent = 66},
-            [110960] = {parent = 66},
-            [113862] = {parent = 66},
-        [1719] = {category = "offensive",priority = 1},
-        [3045] = {category = "offensive",priority = 1},
-        [5217] = {category = "offensive",priority = 1},
-        [10060] = {category = "offensive",priority = 1},
-        [12042] = {category = "offensive",priority = 1},
-        [12043] = {category = "offensive",priority = 1},
-        [12051] = {category = "offensive",priority = 1},
-        [12292] = {category = "offensive",priority = 1},
-        [12472] = {category = "offensive",priority = 1},
-            [131078] = {parent = 12472},
-        [13750] = {category = "offensive",priority = 1},
-        [16166] = {category = "offensive",priority = 1},
-        [19574] = {category = "offensive",priority = 1},
-        [29166] = {category = "offensive",priority = 1},
-        [31842] = {category = "offensive",priority = 1},
-        [31884] = {category = "offensive",priority = 1},
-        [32182] = {category = "offensive",priority = 1},
-            [2825] = {parent = 32182},
-        [33891] = {category = "offensive",priority = 1},
-        [48505] = {category = "offensive",priority = 1},
-        [49016] = {category = "offensive",priority = 1},
-        [51271] = {category = "offensive",priority = 1},
-        [51690] = {category = "offensive",priority = 1},
-        [57933] = {category = "offensive",priority = 1},
-        [64346] = {category = "offensive",priority = 1},
-        [69369] = {category = "offensive",priority = 1},
-        [79140] = {category = "offensive",priority = 1},
-        [80353] = {category = "offensive",priority = 1},
-        [81256] = {category = "offensive",priority = 1},
-            [49028] = {parent = 81256},
-        [89751] = {category = "offensive",priority = 1},
-            [115831] = {parent = 89751},
-        [102543] = {category = "offensive",priority = 1},
-        [102558] = {category = "offensive",priority = 1},
-        [102560] = {category = "offensive",priority = 1},
-        [105809] = {category = "offensive",priority = 1},
-        [106951] = {category = "offensive",priority = 1},
-            [50334] = {parent = 106951},
-        [107574] = {category = "offensive",priority = 1},
-        [108839] = {category = "offensive",priority = 1},
-        [110909] = {category = "offensive",priority = 1},
-        [114206] = {category = "offensive",priority = 1},
-        [118271] = {category = "offensive",priority = 1},
-        [120676] = {category = "offensive",priority = 1},
-        [121471] = {category = "offensive",priority = 1},
-        [131894] = {category = "offensive",priority = 1},
-
-
-    --roots
-        [4167] = {category = "roots",priority = 1},
-        [13099] = {category = "roots",priority = 1},
-        [39965] = {category = "roots",priority = 1},
-        [45334] = {category = "roots",priority = 1},
-        [50245] = {category = "roots",priority = 1},
-        [53534] = {category = "roots",priority = 1},
-        [54706] = {category = "roots",priority = 1},
-        [55536] = {category = "roots",priority = 1},
-        [63685] = {category = "roots",priority = 1},
-            [122] = {parent = 63685},
-            [33395] = {parent = 63685},
-            [111340] = {parent = 63685},
-        [64695] = {category = "roots",priority = 1},
-        [75148] = {category = "roots",priority = 1},
-        [87194] = {category = "roots",priority = 1},
-        [90327] = {category = "roots",priority = 1},
-        [91807] = {category = "roots",priority = 1},
-        [96294] = {category = "roots",priority = 1},
-        [102359] = {category = "roots",priority = 1},
-        [105771] = {category = "roots",priority = 1},
-            [53148] = {parent = 105771},
-        [107566] = {category = "roots",priority = 1},
-        [110693] = {category = "roots",priority = 1},
-        [113275] = {category = "roots",priority = 1},
-        [113770] = {category = "roots",priority = 1},
-            [339] = {parent = 113770},
-            [9853] = {parent = 113770},
-            [19184] = {parent = 113770},
-            [19185] = {parent = 113770},
-            [19387] = {parent = 113770},
-            [19388] = {parent = 113770},
-            [19975] = {parent = 113770},
-            [64803] = {parent = 113770},
-        [114404] = {category = "roots",priority = 1},
-        [115197] = {category = "roots",priority = 1},
-        [116706] = {category = "roots",priority = 1},
-        [123407] = {category = "roots",priority = 1},
-        [128405] = {category = "roots",priority = 1},
+        [47241] = {category = "offensive",priority = 1},  -- Metamorphosis
+        [51690] = {category = "offensive",priority = 1},  -- Killing Spree
+        [31884] = {category = "offensive",priority = 1},  -- Avenging Wrath
+        [2825] = {category = "offensive",priority = 1},  -- Bloodlust
+        [32182] = {category = "offensive",priority = 1},  -- Heroism
+        [1719] = {category = "offensive",priority = 1}, -- Recklessness
+        [69369] = {category = "offensive",priority = 1},  -- Predator's Swiftness
+        [51713] = {category = "offensive",priority = 1}, -- Shadow Dance
+        [16166] = {category = "offensive",priority = 1},  -- Elemental Mastery
+        [11719] = {category = "offensive",priority = 1},  -- Curse of Tongues
+            [1714] = {parent = 11719},
+        [14751] = {category = "offensive",priority = 1},  -- Inner Focus
+        [12043] = {category = "offensive",priority = 1},  -- Presence of Mind
+        [12472] = {category = "offensive",priority = 1},  -- Icy Veins
+        [12042] = {category = "offensive",priority = 1},  -- Arcane Power
+        [3045] = {category = "offensive",priority = 1},  -- Rapid Fire
+        [53201] = {category = "offensive",priority = 1}, -- Starfall
+            [48505] = {parent = 53201},
+            [53199] = {parent = 53201},
+            [53200] = {parent = 53201},
+        [34692] = {category = "offensive",priority = 1}, -- The Beast Within
+        [50334] = {category = "offensive",priority = 1}, -- Berserk
+        [49016] = {category = "offensive",priority = 1}, -- Hysteria
+        [51271] = {category = "offensive",priority = 1}, -- Unbreakable Armor
+        -- Disarms
+        [53359] = {category = "offensive",priority = 1}, -- Chimera Shot - Scorpid
+        [53543] = {category = "offensive",priority = 1}, -- Snatch (Bird of Prey)
+            [50541] = {parent = 53543},
+            [53537] = {parent = 53543},
+            [53538] = {parent = 53543},
+            [53540] = {parent = 53543},
+            [53542] = {parent = 53543},
+        [64346] = {category = "offensive",priority = 1}, -- Fiery Payback
+        [64058] = {category = "offensive",priority = 1}, -- Psychic Horror disarm
+        [51722] = {category = "offensive",priority = 1}, -- Dismantle
+        [676]   = {category = "offensive",priority = 1}, -- Disarm
+        [375013] = {category = "offensive",priority = 1}, -- Crit chance
+        [375006] = {category = "offensive",priority = 1}, -- reduce heal/damage
+        [374988] = {category = "offensive",priority = 1}, -- damage
+        [375029] = {category = "offensive",priority = 1}, -- damage
+        [374996] = {category = "offensive",priority = 1}, -- haste
 
 
     --other
-        [130] = {category = "other",priority = 1},
-        [71] = {category = "other",priority = 1},
-        [1850] = {category = "other",priority = 1},
-        [2457] = {category = "other",priority = 1},
-        [2458] = {category = "other",priority = 1},
-        [18499] = {category = "other",priority = 1},
-        [41425] = {category = "other",priority = 1},
-        [49039] = {category = "other",priority = 1},
-        [51713] = {category = "other",priority = 1},
-        [73975] = {category = "other",priority = 1},
-        [77606] = {category = "other",priority = 1},
-        [79206] = {category = "other",priority = 1},
-        [104270] = {category = "other",priority = 1},
-            [104235] = {parent = 104270},
-            [104269] = {parent = 104270},
-            [118358] = {parent = 104270},
-            [148996] = {parent = 104270},
-            [148997] = {parent = 104270},
-            [149000] = {parent = 104270},
-            [149024] = {parent = 104270},
-        [110806] = {category = "other",priority = 1},
-
-
+        [375022] = {category = "other", priority = 1}, -- mayak
+        [375026] = {category = "other", priority = 1}, -- mayak
+        [375038] = {category = "other", priority = 1}, -- slow
+        [375024] = {category = "other", priority = 1}, -- stealth detect
+        [308876] = {category = "other", priority = 1}, -- Necrotic trinket(sirus.su)
+            [308874] = {parent = 308876},
+            [308875] = {parent = 308876},
+            [308877] = {parent = 308876},
+            [308878] = {parent = 308876},
+            [308879] = {parent = 308876},
+            [316612] = {parent = 308876},
+        
+        
+    --roots
+        [319322] = {category = "roots",priority = 1}, -- Lightforged
+        [53148] = {category = "roots",priority = 1},  -- Charge(pets)
+        [53308] = {category = "roots",priority = 1},  -- Entangling Roots
+            [339] = {parent = 53308},
+            [1062] = {parent = 53308},
+            [5195] = {parent = 53308},
+            [5196] = {parent = 53308},
+            [9852] = {parent = 53308},
+            [9853] = {parent = 53308},
+            [26989] = {parent = 53308},
+            [26989] = {parent = 53308},
+        [19675] = {category = "roots",priority = 1},	-- Feral Charge Effect (immobilize with interrupt [spell lockout, not silence])
+        [48999] = {category = "roots",priority = 1},	-- Counterattack
+            [19306] = {parent = 48999},
+            [20909] = {parent = 48999},
+            [20910] = {parent = 48999},
+            [27067] = {parent = 48999},
+            [48998] = {parent = 48999},
+        [19388] = {category = "roots",priority = 1},	-- Entrapment
+            [19184] = {parent = 19388},
+            [19387] = {parent = 19388},
+            [64804] = {parent = 19388},
+            [19387] = {parent = 19388},
+            [19184] = {parent = 19388},
+            [19975] = {parent = 19388},
+            [19974] = {parent = 19388},
+            [19973] = {parent = 19388},
+            [19972] = {parent = 19388},
+            [19971] = {parent = 19388},
+            [19970] = {parent = 19388},
+            [27010] = {parent = 19388},
+            [53313] = {parent = 19388},
+        [53548] = {category = "roots",priority = 1},	-- Pin (Crab)
+            [50245] = {parent = 53548},
+            [53544] = {parent = 53548},
+            [53545] = {parent = 53548},
+            [53546] = {parent = 53548},
+            [53547] = {parent = 53548},
+        [55509] = {category = "roots",priority = 1},	-- Venom Web Spray (Silithid)
+            [54706] = {parent = 55509},
+            [55505] = {parent = 55509},
+            [55506] = {parent = 55509},
+            [55507] = {parent = 55509},
+            [55508] = {parent = 55509},
+        [4167]  = {category = "roots",priority = 1},	-- Web (Spider)
+        [90112] = {category = "roots",priority = 1},	-- Naga (Sirus.su)
+        [33395] = {category = "roots",priority = 1},	-- Freeze (Water Elemental)
+        [42917] = {category = "roots",priority = 1},	-- Frost Nova
+            [122] = {parent = 42917},
+            [865] = {parent = 42917},
+            [6131] = {parent = 42917},
+            [10230] = {parent = 42917},
+            [27088] = {parent = 42917},
+        [12494] = {category = "roots",priority = 1},	-- Frostbite
+        [55080] = {category = "roots",priority = 1},	-- Shattered Barrier
+        [64695] = {category = "roots",priority = 1},	-- Earthgrab (Storm, Earth and Fire)
+        [63685] = {category = "roots",priority = 1},	-- Freeze (Frozen Power)
+        [58373] = {category = "roots",priority = 1},	-- Glyph of Hamstring
+        [23694] = {category = "roots",priority = 1},	-- Improved Hamstring
+        [39965] = {category = "roots",priority = 1},	-- Frost Grenade
+        [55536] = {category = "roots",priority = 1},	-- Frostweave Net
+        [13099] = {category = "roots",priority = 1},	-- Net-o-Matic
+        [316455] = {category = "roots",priority = 1},   -- Vulpera root (after (stun)) - Sirus.su
 }
 
 function BigAurasSpells:GetListCategories()

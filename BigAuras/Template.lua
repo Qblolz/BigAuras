@@ -56,6 +56,7 @@ BigAuras.spellDefaults = {
 
 BigAuras.ui = {
     ["Blizzard"] = "Blizzard",
+    ["BlizzardRaid"] = "Blizzard Raid (Party)",
     ["Perl"] = "Perl",
     ["XPerl"] = "XPerl",
     ["ElvUI"] = "ElvUI",
@@ -64,6 +65,7 @@ BigAuras.ui = {
 
 BigAuras.portraitSupport = {
     ["Blizzard"] = true,
+    ["BlizzardRaid"] = false,
     ["Perl"] = true,
     ["XPerl"] = true,
     ["ElvUI"] = false,
@@ -242,6 +244,48 @@ function BigAuras:GetUnits()
     return units
 end
 
+-- Build the per-unit defaults once at load, so BigAuras.defaults is the single
+-- source of truth for AceDB (new profiles and resets). Each unit gets its own
+-- deep copy of the spell/category tables: the options edit priorities per unit,
+-- so those tables must not be shared between units.
+local function BuildUnitDefaults(unit)
+    local unitDefaults = {
+        enable = true,
+        alpha = 1,
+        showSwipe = true,
+        unlock = false,
+        offsetX = 0,
+        offsetY = 0,
+        size = 40,
+        categories = CopyTable(BigAurasCategories),
+        spells = CopyTable(BigAurasSpells.spells),
+    }
+
+    for key, value in pairs(BigAuras.layoutDefaults[unit] or {}) do
+        unitDefaults[key] = value
+    end
+
+    -- sArena highlight is enabled per category for arena units; default it on.
+    for _, category in pairs(unitDefaults.categories) do
+        if category.sArenaHighlight == nil then
+            category.sArenaHighlight = true
+        end
+    end
+
+    for spellID, priority in pairs(BigAuras.spellDefaults[unit] or {}) do
+        local spellData = unitDefaults.spells[spellID]
+        if spellData then
+            spellData.priority = priority
+        end
+    end
+
+    return unitDefaults
+end
+
+for _, unit in ipairs(units) do
+    BigAuras.defaults.profile[unit] = BuildUnitDefaults(unit)
+end
+
 function BigAuras:Print(msg)
     DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99BigAuras|r: " .. msg)
 end
@@ -252,7 +296,10 @@ end
 
 local auraFilters = {"HARMFUL", "HELPFUL"}
 local function DETECT_UNIT_AURA(self, unit)
-    if self.db and not self.db.enable then return end
+    if self.db and not self.db.enable then
+        BigAuras:UpdateArenaHighlight(unit, nil)
+        return
+    end
     if unit ~= self.unit then return end
 
     local frame = self
@@ -331,6 +378,8 @@ local function DETECT_UNIT_AURA(self, unit)
     if not frame.showingCategoryPriority and not frame.testMode then
         frame:Hide()
     end
+
+    BigAuras:UpdateArenaHighlight(unit, frame.showingSpellID)
 end
 
 local function PLAYER_TARGET_CHANGED()
@@ -386,65 +435,25 @@ local function SetCircuitCooldownTime(self, expiration, duration)
 end
 
 local function UPDATE_BATTLEFIELD_STATUS(_, index)
-    local status, _, _, _, _, teamSize, _, _, _, _ = GetBattlefieldStatus(index)
+    -- 5.4.8: status, mapName, teamSize, registeredMatch, ...
+    local status, _, teamSize = GetBattlefieldStatus(index)
+    teamSize = tonumber(teamSize) or 0
     local instanceType = select(2, IsInInstance())
     if ((instanceType == "arena" or GetNumArenaOpponents() > 0) and status == "active") then
-        if ( teamSize > 0 ) then
-            for _, unit in pairs(BigAuras:GetUnits()) do
-                local frame = BigAuras:getOrCreate(unit)
-                if frame then
-					frame.PLAYER_ENTERING_WORLD = PLAYER_ENTERING_WORLD
-                    if unit == "target" then
-                        frame:RegisterEvent("PLAYER_TARGET_CHANGED")
-                        frame.PLAYER_TARGET_CHANGED = PLAYER_TARGET_CHANGED
-                    elseif unit == "focus" then
-                        frame:RegisterEvent("PLAYER_FOCUS_CHANGED")
-                        frame.PLAYER_FOCUS_CHANGED = PLAYER_FOCUS_CHANGED
-                    end
-                end
+        if teamSize > 0 then
+            BigAuras:EnsureArenaFrames()
+            if C_Timer and C_Timer.After then
+                C_Timer.After(0, function() BigAuras:EnsureArenaFrames() end)
+                C_Timer.After(0.5, function() BigAuras:EnsureArenaFrames() end)
+                C_Timer.After(1.5, function() BigAuras:EnsureArenaFrames() end)
             end
         end
     end
 end
 
 function BigAuras:OnInitialize()
-    local _def = {
-        enable = true,
-        alpha = 1,
-        showSwipe = true,
-        unlock = false,
-        offsetX = 0,
-        offsetY = 0,
-        size = 40,
-        categories = BigAurasCategories,
-        spells = BigAurasSpells.spells
-    }
-
-    for _, unit in pairs(self:GetUnits()) do
-        local unitDefaults = CopyTable(_def)
-        local layout = self.layoutDefaults[unit]
-
-        if layout then
-            for key, value in pairs(layout) do
-                unitDefaults[key] = value
-            end
-        end
-
-        local spellOverrides = self.spellDefaults[unit]
-        if spellOverrides then
-            for spellID, priority in pairs(spellOverrides) do
-                local spellData = unitDefaults.spells[spellID]
-                if spellData then
-                    spellData.priority = priority
-                end
-            end
-        end
-
-        self.defaults.profile[unit] = unitDefaults
-    end
-
     self.db = LibStub:GetLibrary("AceDB-3.0"):New("BigAurasDB", self.defaults, true)
-	
+
 	if self.db.profile["minimap"] == nil then
 		self.db.profile = CopyTable(self.defaults.profile)
 	end
@@ -465,6 +474,35 @@ function BigAuras:OnInitialize()
     end
 end
 
+function BigAuras:GetArenaAttachment(unit)
+    if not unit or not self:isArenaUnit(unit) then return end
+
+    local sArenaFrame = self:GetSArenaFrame(unit)
+    local gladdyParent = _G['GladdyAura_' .. unit]
+
+    -- Prefer sArena when it exists; only use Gladdy when sArena is absent or hidden.
+    if sArenaFrame and sArenaFrame.ClassIcon then
+        local sArenaVisible = sArenaFrame:IsShown()
+        local gladdyVisible = gladdyParent and gladdyParent:IsShown()
+        if sArenaVisible or not gladdyVisible then
+            return sArenaFrame, sArenaFrame.ClassIcon
+        end
+    end
+    if gladdyParent then
+        return gladdyParent, nil, gladdyParent.frame
+    end
+    if sArenaFrame and sArenaFrame.ClassIcon then
+        return sArenaFrame, sArenaFrame.ClassIcon
+    end
+end
+
+function BigAuras:IsUsingArenaFrameProvider(unit)
+    if not self:isArenaUnit(unit) then return false end
+    if self:GetSArenaFrame(unit) then return true end
+    if _G['GladdyAura_' .. unit] then return true end
+    return IsAddOnLoaded("Gladdy") and true or false
+end
+
 function BigAuras:getOrCreate(unit)
     if not self.db.profile[unit].enable then
         return
@@ -473,12 +511,12 @@ function BigAuras:getOrCreate(unit)
     local parent, portrait
     local parentForExecPosition
 
-    if self:IsGladdyLoaded() and self:isArenaUnit(unit) then
-        parent = _G['GladdyAura_' .. unit]
-        portrait = nil
-        if parent then
-            parentForExecPosition = parent.frame
-        end
+    local arenaParent, arenaPortrait, arenaExec = self:GetArenaAttachment(unit)
+    if arenaParent then
+        parent, portrait, parentForExecPosition = arenaParent, arenaPortrait, arenaExec
+    elseif self:isArenaUnit(unit) and self:IsUsingArenaFrameProvider(unit) then
+        -- Arena addon is loaded but its frames are not built yet; retry later.
+        return nil
     else
         parent, portrait = self:GetParent(unit)
 
@@ -529,6 +567,10 @@ function BigAuras:getOrCreate(unit)
         frame = self.frames[unit]
     end
 
+    if parent and frame:GetParent() ~= parent then
+        frame:SetParent(parent)
+    end
+
     if frame.db.unlock or parent == UIParent then
         frame:ClearAllPoints()
         frame:SetParent(parent)
@@ -542,14 +584,49 @@ function BigAuras:getOrCreate(unit)
         frame:SetFrameLevel(100)
     else
         frame:SetAlpha(frame.db.alpha)
-        if portrait and self.db.profile.anchor == "Blizzard" then
-            portrait:SetDrawLayer("BACKGROUND")
-
-            frame:SetFrameLevel(parent:GetFrameLevel())
+        if self.db.profile.anchor == "BlizzardRaid" and unit:match("^party%d$") then
+            frame:SetFrameLevel(parent:GetFrameLevel() + 10)
             frame:SetScale(parent:GetScale())
-            frame:SetAllPoints(portrait)
+            frame:SetSize(frame.db.size, frame.db.size)
+            frame:ClearAllPoints()
+            frame:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT",
+                frame.db.offsetX or 0, frame.db.offsetY or 0)
 
-            if (self:support_s_Arena() and self:isArenaUnit(frame.unit)) then
+            frame.Cooldown:ClearAllPoints()
+            frame.Cooldown:SetAllPoints()
+            frame.CircuitCooldown:ClearAllPoints()
+            frame.CircuitCooldown:SetAllPoints()
+        elseif portrait and (self.db.profile.anchor == "Blizzard" or self.db.profile.anchor == "BlizzardRaid"
+                or (self:isArenaUnit(unit) and self:support_s_Arena())) then
+            local sArenaFrame = self:GetSArenaFrame(unit)
+            if sArenaFrame then
+                -- ClassIcon is a child of the sArena frame; keep the aura icon
+                -- above it and inherit the frame's scale.
+                frame:SetParent(sArenaFrame)
+                frame:SetFrameStrata(portrait:GetFrameStrata())
+                frame:SetFrameLevel(portrait:GetFrameLevel() + 5)
+                frame:SetScale(1)
+                frame:SetAllPoints(portrait)
+            else
+                portrait:SetDrawLayer("BACKGROUND")
+
+                -- Keep the aura frame above the unit frame's portrait textures.
+                -- At parent level + 0 the cooldown child remains visible, but the
+                -- icon texture is rendered underneath the portrait on 5.4.8.
+                frame:SetFrameLevel(parent:GetFrameLevel() + 1)
+                frame:SetScale(parent:GetScale())
+                frame:SetAllPoints(portrait)
+            end
+
+            if sArenaFrame then
+                frame.CircuitCooldown:ClearAllPoints()
+                frame.CircuitCooldown:SetPoint("TOPLEFT", portrait, 0, 0)
+                frame.CircuitCooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
+
+                frame.Cooldown:ClearAllPoints()
+                frame.Cooldown:SetPoint("TOPLEFT", portrait, 0, 0)
+                frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
+            elseif (self:support_s_Arena() and self:isArenaUnit(frame.unit)) then
                 frame.CircuitCooldown:ClearAllPoints()
                 frame.CircuitCooldown:SetPoint("TOPLEFT", portrait, 0, 0)
                 frame.CircuitCooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
@@ -662,11 +739,33 @@ function BigAuras:SetupDrag(frame, frameToClick, frameToMove)
 end
 
 function BigAuras:GetParent(unit)
-    if not self.anchors2frames[unit] or not self.anchors2frames[unit][self.db.profile.anchor] then
+    local anchor = self.db.profile.anchor
+
+    -- sArena Reloaded replaces the Blizzard arena frames and keeps the latter
+    -- parented inside a hidden frame, so portrait anchoring puts the aura icon
+    -- in a hidden hierarchy. Anchor arena units to the sArena class icon instead.
+    local arenaFrame = self:GetSArenaFrame(unit)
+    if arenaFrame then
+        return arenaFrame, arenaFrame.ClassIcon
+    end
+
+    -- Attach party units to the compact party/raid frame instead of the old
+    -- PartyMemberFrame portraits. The frame is anchored to BOTTOMLEFT below.
+    if anchor == "BlizzardRaid" then
+        local index = tonumber(unit:match("^party(%d)$"))
+        if index then
+            return _G["CompactPartyFrameMember" .. index] or _G["CompactRaidFrame" .. index]
+        end
+
+        -- Other units keep the normal Blizzard portrait anchoring.
+        anchor = "Blizzard"
+    end
+
+    if not self.anchors2frames[unit] or not self.anchors2frames[unit][anchor] then
         return
     end
 
-    local parent, portrait = self.anchors2frames[unit][self.db.profile.anchor]
+    local parent, portrait = self.anchors2frames[unit][anchor]
     local GetAnchor = {
         ShadowedUnitFrames = function(anchor)
             local frame = _G[anchor]
@@ -696,8 +795,8 @@ function BigAuras:GetParent(unit)
         end
     }
 
-    if not self.portraitSupport[self.db.profile.anchor] and parent then
-        local getAnchor = GetAnchor[self.db.profile.anchor]
+    if not self.portraitSupport[anchor] and parent then
+        local getAnchor = GetAnchor[anchor]
         if getAnchor then
             return getAnchor(parent)
         else
@@ -716,7 +815,41 @@ function BigAuras:GetParent(unit)
     return parent, portrait
 end
 
+-- Returns the sArena Reloaded arena frame for "arena1".."arena5", or nil.
+function BigAuras:GetSArenaFrame(unit)
+    if not unit or not self:isArenaUnit(unit) then return end
+
+    local arena = _G.sArena
+    if not (arena and arena.arena1) then return end
+
+    local frame = arena[unit]
+    if frame and frame.ClassIcon then
+        return frame
+    end
+end
+
+function BigAuras:EnsureArenaFrames()
+    if not self.db then return end
+    for _, unit in pairs(self:GetUnits()) do
+        local frame = self:getOrCreate(unit)
+        if frame then
+            frame.PLAYER_ENTERING_WORLD = PLAYER_ENTERING_WORLD
+            if unit == "target" then
+                frame:RegisterEvent("PLAYER_TARGET_CHANGED")
+                frame.PLAYER_TARGET_CHANGED = PLAYER_TARGET_CHANGED
+            elseif unit == "focus" then
+                frame:RegisterEvent("PLAYER_FOCUS_CHANGED")
+                frame.PLAYER_FOCUS_CHANGED = PLAYER_FOCUS_CHANGED
+            end
+        end
+    end
+end
+
 function BigAuras:support_s_Arena()
+    if self:GetSArenaFrame("arena1") then
+        return true
+    end
+
     if IsAddOnLoaded("sArena") and sArenaIconStyle then
         return sArenaIconStyle()
     end
@@ -754,6 +887,66 @@ function BigAuras:isArenaUnit(unit)
     return unit:find("arena")
 end
 
+-- BigAuras categories -> sArena aura-highlight categories. BigAuras only reports
+-- which category it is showing; sArena keeps owning the enable toggle, category
+-- toggles, colors, glow style and the onlyOnHealer filter.
+local sArenaHighlightCategory = {
+    totalImmunity = "defensive",
+    immunity      = "defensive",
+    defensive     = "defensive",
+    crowdControl  = "cc",
+    roots         = "cc",
+    offensive     = "important",
+    other         = "important",
+}
+
+function BigAuras:GetArenaHighlightCategory(unit, spellID)
+    if not (unit and spellID) then return nil end
+
+    local profile = self.db and self.db.profile[unit]
+    local spells = profile and profile.spells
+    local spell = spells and spells[spellID]
+    if spell and spell.parent and spells[spell.parent] then
+        spell = spells[spell.parent]
+    end
+
+    local category = spell and spell.category
+    if not category then return nil end
+
+    -- One toggle per BigAuras category lets arena units opt out of the sArena
+    -- highlight without disabling the aura itself.
+    local categorySettings = profile and profile.categories and profile.categories[category]
+    if categorySettings and categorySettings.sArenaHighlight == false then
+        return nil
+    end
+
+    return sArenaHighlightCategory[category]
+end
+
+-- Re-evaluates the highlight for a unit; used by the per-category toggles.
+function BigAuras:RefreshArenaHighlight(unit)
+    if not (unit and self:isArenaUnit(unit)) then return end
+
+    local frame = self.frames[unit]
+    self:UpdateArenaHighlight(unit, frame and frame.showingSpellID, true)
+end
+
+-- Hands the category of the aura BigAuras is currently showing to sArena.
+-- sArena merges it with its own aura and applies its configured highlight.
+function BigAuras:UpdateArenaHighlight(unit, spellID, force)
+    if not (unit and self:isArenaUnit(unit)) then return end
+
+    local arena = _G.sArena
+    if not (arena and arena.SetExternalAuraHighlight) then return end
+
+    local category = self:GetArenaHighlightCategory(unit, spellID)
+    self.arenaHighlightCategory = self.arenaHighlightCategory or {}
+    if not force and self.arenaHighlightCategory[unit] == category then return end
+
+    self.arenaHighlightCategory[unit] = category
+    arena:SetExternalAuraHighlight(unit, category)
+end
+
 function BigAuras:IsGladdyLoaded()
     if IsAddOnLoaded("Gladdy") then
         return true
@@ -773,19 +966,51 @@ local function HIDE_UNUSED()
             _frame.showingCategoryPriority = nil
             _frame.showingSpellDuration = nil
             _frame.showingSpellExpirationTime = nil
+            BigAuras:UpdateArenaHighlight(_frame.unit, nil)
         end
     end
 end
 
 BigAuras.events = CreateFrame("Frame")
+local function PLAYER_ENTERING_WORLD_ARENA()
+    HIDE_UNUSED()
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0.5, function()
+            if not BigAuras.db then return end
+            local inArena = select(2, IsInInstance()) == "arena"
+            if not inArena and C_PvP and type(C_PvP.IsMatchConsideredArena) == "function" then
+                local ok, considered = pcall(C_PvP.IsMatchConsideredArena)
+                inArena = ok and considered
+            end
+            if inArena then
+                BigAuras:EnsureArenaFrames()
+            end
+        end)
+    end
+end
+
+local function ARENA_EVENT()
+    if not BigAuras.db then return end
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0.1, function() BigAuras:EnsureArenaFrames() end)
+        C_Timer.After(0.7, function() BigAuras:EnsureArenaFrames() end)
+    else
+        BigAuras:EnsureArenaFrames()
+    end
+end
+
 BigAuras.events:RegisterEvent("UPDATE_BATTLEFIELD_STATUS")
 BigAuras.events:RegisterEvent("PLAYER_ENTERING_WORLD")
 BigAuras.events:RegisterEvent("PARTY_MEMBERS_CHANGED")
 BigAuras.events:RegisterEvent("GROUP_JOINED")
+BigAuras.events:RegisterEvent("ARENA_PREP_OPPONENT_SPECIALIZATIONS")
+BigAuras.events:RegisterEvent("PVP_MATCH_STATE_CHANGED")
 BigAuras.events.UPDATE_BATTLEFIELD_STATUS = UPDATE_BATTLEFIELD_STATUS
-BigAuras.events.PLAYER_ENTERING_WORLD = HIDE_UNUSED
+BigAuras.events.PLAYER_ENTERING_WORLD = PLAYER_ENTERING_WORLD_ARENA
 BigAuras.events.PARTY_MEMBERS_CHANGED = HIDE_UNUSED
 BigAuras.events.GROUP_JOINED = HIDE_UNUSED
+BigAuras.events.ARENA_PREP_OPPONENT_SPECIALIZATIONS = ARENA_EVENT
+BigAuras.events.PVP_MATCH_STATE_CHANGED = ARENA_EVENT
 BigAuras.events:SetScript("OnEvent", function(_self, _event, ...)
     _self[_event](_self, ...)
 end)
