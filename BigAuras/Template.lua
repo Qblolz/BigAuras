@@ -654,10 +654,13 @@ function BigAuras:getOrCreate(unit, test)
             else
                 portrait:SetDrawLayer("BACKGROUND")
 
-                -- Keep the aura frame above the unit frame's portrait textures.
-                -- At parent level + 0 the cooldown child remains visible, but the
-                -- icon texture is rendered underneath the portrait on 5.4.8.
-                frame:SetFrameLevel(parent:GetFrameLevel() + 1)
+                -- Keep the aura frame above the unit frame's portrait textures
+                -- and above nested content frames (ClassicUI/DF UI place the
+                -- target/focus/player level text on TargetFrameContentMain, one
+                -- level above the portrait's parent container). At parent level
+                -- + 0 the cooldown child remains visible, but the icon texture is
+                -- rendered underneath the portrait on 5.4.8.
+                frame:SetFrameLevel(parent:GetFrameLevel() + 5)
                 frame:SetScale(parent:GetScale())
                 frame:SetAllPoints(portrait)
             end
