@@ -541,10 +541,48 @@ function BigAuras:IsUsingArenaFrameProvider(unit)
     return IsAddOnLoaded("Gladdy") and true or false
 end
 
+local function GetClassicUIBorderTexture(unit)
+    if not IsAddOnLoaded("ClassicUI") then return nil end
+    local unitFrame
+    if unit == "player" then
+        unitFrame = _G.PlayerFrame
+    elseif unit == "target" then
+        unitFrame = _G.TargetFrame
+    elseif unit == "focus" then
+        unitFrame = _G.FocusFrame
+    end
+    return unitFrame and unitFrame.borderTexture
+end
+
+-- ClassicUI skins the frame border texture (the dragon ring around the
+-- portrait) on TargetFrameContainer/PlayerFrameContainer. Move it onto a host
+-- frame above the aura so the ring still frames the icon instead of being
+-- covered by it.
+local function RaiseClassicUIBorderAbove(unit, auraFrame, container)
+    local texture = GetClassicUIBorderTexture(unit)
+    if not texture or not container then return nil end
+
+    local host = container.BigAurasBorderHost
+    if not host then
+        if InCombatLockdown() then return nil end
+        host = CreateFrame("Frame", nil, container)
+        host:SetAllPoints(container)
+        container.BigAurasBorderHost = host
+    end
+
+    if texture.SetParent and texture:GetParent() ~= host then
+        if InCombatLockdown() then return nil end
+        texture:SetParent(host)
+    end
+    host:SetFrameStrata(auraFrame:GetFrameStrata())
+    host:SetFrameLevel(auraFrame:GetFrameLevel() + 1)
+    return host
+end
+
 -- Keep the unit frame's level number above the aura overlay (ClassicUI and
 -- the DF unit frames place LevelText on TargetFrameContentMain /
 -- PlayerFrameContentMain, which otherwise shares the aura frame's level).
-local function RaiseUnitLevelTextAbove(unit, auraFrame)
+local function RaiseUnitLevelTextAbove(unit, auraFrame, borderHost)
     local levelText
     if unit == "player" then
         levelText = _G.PlayerLevelText
@@ -557,6 +595,9 @@ local function RaiseUnitLevelTextAbove(unit, auraFrame)
     local parent = levelText and levelText.GetParent and levelText:GetParent()
     if parent and parent.SetFrameLevel then
         local wanted = auraFrame:GetFrameLevel() + 1
+        if borderHost and borderHost:GetFrameLevel() >= wanted then
+            wanted = borderHost:GetFrameLevel() + 1
+        end
         if parent:GetFrameLevel() < wanted then
             parent:SetFrameLevel(wanted)
         end
@@ -645,7 +686,9 @@ function BigAuras:getOrCreate(unit, test)
         frame:SetSize(frame.db.size, frame.db.size)
         frame:SetAlpha(frame.db.alpha)
 
+        frame.CircuitCooldown:ClearAllPoints()
         frame.CircuitCooldown:SetAllPoints()
+        frame.Cooldown:ClearAllPoints()
         frame.Cooldown:SetAllPoints()
         frame:SetFrameLevel(100)
     else
@@ -683,7 +726,8 @@ function BigAuras:getOrCreate(unit, test)
                 frame:SetScale(parent:GetScale())
                 frame:SetAllPoints(portrait)
 
-                RaiseUnitLevelTextAbove(unit, frame)
+                local borderHost = RaiseClassicUIBorderAbove(unit, frame, parent)
+                RaiseUnitLevelTextAbove(unit, frame, borderHost)
             end
 
             if sArenaFrame then
@@ -704,12 +748,12 @@ function BigAuras:getOrCreate(unit, test)
                 frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
             else
                 frame.CircuitCooldown:ClearAllPoints()
-                frame.CircuitCooldown:SetPoint("TOPLEFT", portrait, 3, -3)
-                frame.CircuitCooldown:SetPoint("BOTTOMRIGHT", portrait, -3, 3)
+                frame.CircuitCooldown:SetPoint("TOPLEFT", portrait, 0, 0)
+                frame.CircuitCooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
 
                 frame.Cooldown:ClearAllPoints()
-                frame.Cooldown:SetPoint("TOPLEFT", portrait, 3, -3)
-                frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, -3, 3)
+                frame.Cooldown:SetPoint("TOPLEFT", portrait, 0, 0)
+                frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
             end
         else
             if parentForExecPosition then
