@@ -724,7 +724,22 @@ function BigAuras:getOrCreate(unit, test)
                 -- icon texture is rendered underneath the portrait on 5.4.8.
                 frame:SetFrameLevel(parent:GetFrameLevel() + 1)
                 frame:SetScale(parent:GetScale())
-                frame:SetAllPoints(portrait)
+
+                -- The DF UI portrait ring is a little wider than the native
+                -- Portrait texture; nudge the aura slightly outward so its
+                -- edge does not leave a visible border inside that ring.
+                local isDFPortrait = unit == "player" or unit == "pet"
+                    or unit == "target" or unit == "focus"
+                if isDFPortrait and not IsAddOnLoaded("ClassicUI") then
+                    local width = portrait:GetWidth() or 0
+                    local height = portrait:GetHeight() or 0
+                    local pad = math.max(1, math.min(width, height) * 0.03)
+                    frame:ClearAllPoints()
+                    frame:SetPoint("TOPLEFT", portrait, "TOPLEFT", -pad, pad)
+                    frame:SetPoint("BOTTOMRIGHT", portrait, "BOTTOMRIGHT", pad, -pad)
+                else
+                    frame:SetAllPoints(portrait)
+                end
 
                 local borderHost = RaiseClassicUIBorderAbove(unit, frame, parent)
                 RaiseUnitLevelTextAbove(unit, frame, borderHost)
@@ -748,12 +763,9 @@ function BigAuras:getOrCreate(unit, test)
                 frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
             else
                 frame.CircuitCooldown:ClearAllPoints()
-                frame.CircuitCooldown:SetPoint("TOPLEFT", portrait, 0, 0)
-                frame.CircuitCooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
-
+                frame.CircuitCooldown:SetAllPoints()
                 frame.Cooldown:ClearAllPoints()
-                frame.Cooldown:SetPoint("TOPLEFT", portrait, 0, 0)
-                frame.Cooldown:SetPoint("BOTTOMRIGHT", portrait, 0, 0)
+                frame.Cooldown:SetAllPoints()
             end
         else
             if parentForExecPosition then
