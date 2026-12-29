@@ -788,6 +788,39 @@ function BigAuras:SetupDrag(frame, frameToClick, frameToMove)
     end)
 end
 
+-- Current 50400 unit frames expose their portraits as nested parentKeys
+-- (PlayerFrame.PlayerFrameContainer.PlayerPortrait,
+-- TargetFrame.TargetFrameContainer.Portrait, ...) instead of the old
+-- global PlayerPortrait / TargetFramePortrait / FocusFramePortrait textures.
+-- Resolve both layouts so DF UI and ClassicUI skins keep working.
+local function ResolveBlizzardUnitAnchor(unit)
+    local frame, container, portrait
+
+    if unit == "player" then
+        frame = _G.PlayerFrame
+        container = frame and frame.PlayerFrameContainer
+        portrait = (container and container.PlayerPortrait) or _G.PlayerPortrait
+    elseif unit == "pet" then
+        frame = _G.PetFrame
+        container = frame and (frame.PetFrameContainer or frame)
+        portrait = (frame and frame.Portrait) or (container and container.Portrait) or _G.PetPortrait
+    elseif unit == "target" or unit == "focus" then
+        frame = _G[unit == "target" and "TargetFrame" or "FocusFrame"]
+        container = frame and (frame.TargetFrameContainer or frame.TextureFrame)
+        portrait = (container and container.Portrait)
+            or _G[unit == "target" and "TargetFramePortrait" or "FocusFramePortrait"]
+    end
+
+    if portrait then
+        local parent = portrait:GetParent() or container or frame
+        if parent then
+            return parent, portrait
+        end
+    end
+
+    return nil, nil
+end
+
 function BigAuras:GetParent(unit)
     local anchor = self.db.profile.anchor
 
@@ -829,6 +862,13 @@ function BigAuras:GetParent(unit)
 
         -- Other units keep the normal Blizzard portrait anchoring.
         anchor = "Blizzard"
+    end
+
+    if anchor == "Blizzard" then
+        local blizzardParent, blizzardPortrait = ResolveBlizzardUnitAnchor(unit)
+        if blizzardParent or blizzardPortrait then
+            return blizzardParent, blizzardPortrait
+        end
     end
 
     if not self.anchors2frames[unit] or not self.anchors2frames[unit][anchor] then
