@@ -337,7 +337,7 @@ local function DETECT_UNIT_AURA(self, unit)
                         frame.showingSpellDuration = duration
                         frame.showingSpellExpirationTime = expirationTime
 
-                        if frame.db.unlock or BigAuras.db.profile.anchor ~= "Blizzard" then
+                        if frame.db.unlock or BigAuras.db.profile.anchor ~= "Blizzard" or frame.compact then
                             frame.Icon:SetTexture(icon)
                         else
                             if (BigAuras:support_s_Arena() or BigAuras:IsGladdyLoaded()) and BigAuras:isArenaUnit(unit) then
@@ -406,6 +406,25 @@ local function PLAYER_ENTERING_WORLD(self)
     self.showingSpellExpirationTime = nil
 end
 
+local function UPDATE_PARTY_ANCHORS()
+    if not BigAuras.db or BigAuras.db.profile.anchor ~= "Blizzard" then return end
+
+    for i = 1, 4 do
+        local unit = "party" .. i
+        local frame = BigAuras.frames[unit]
+
+        if frame and frame.db.enable and not frame.db.unlock then
+            local parent = BigAuras:GetParent(unit)
+
+            if parent and parent ~= frame:GetParent() then
+                BigAuras:getOrCreate(unit)
+                PLAYER_ENTERING_WORLD(frame)
+                frame:UNIT_AURA(unit)
+            end
+        end
+    end
+end
+
 local function SetCooldownTime(self, expiration, duration)
     self:Show()
 
@@ -453,6 +472,9 @@ end
 
 function BigAuras:OnInitialize()
     self.db = LibStub:GetLibrary("AceDB-3.0"):New("BigAurasDB", self.defaults, true)
+    self.db.RegisterCallback(self, "OnProfileChanged", "RefreshProfile")
+    self.db.RegisterCallback(self, "OnProfileCopied", "RefreshProfile")
+    self.db.RegisterCallback(self, "OnProfileReset", "RefreshProfile")
 
 	if self.db.profile["minimap"] == nil then
 		self.db.profile = CopyTable(self.defaults.profile)
@@ -471,6 +493,22 @@ function BigAuras:OnInitialize()
                 frame.PLAYER_FOCUS_CHANGED = PLAYER_FOCUS_CHANGED
             end
         end
+    end
+
+    if CompactPartyFrame and CompactPartyFrame.RefreshMembers then
+        hooksecurefunc(CompactPartyFrame, "RefreshMembers", UPDATE_PARTY_ANCHORS)
+    end
+end
+
+function BigAuras:RefreshProfile()
+    for _, unit in pairs(self:GetUnits()) do
+        local frame = self.frames[unit]
+
+        if frame then
+            frame.db = self.db.profile[unit]
+        end
+
+        self:getOrCreate(unit)
     end
 end
 
@@ -503,13 +541,14 @@ function BigAuras:IsUsingArenaFrameProvider(unit)
     return IsAddOnLoaded("Gladdy") and true or false
 end
 
-function BigAuras:getOrCreate(unit)
+function BigAuras:getOrCreate(unit, test)
     if not self.db.profile[unit].enable then
         return
     end
 
     local parent, portrait
     local parentForExecPosition
+    local compact
 
     local arenaParent, arenaPortrait, arenaExec = self:GetArenaAttachment(unit)
     if arenaParent then
@@ -518,9 +557,12 @@ function BigAuras:getOrCreate(unit)
         -- Arena addon is loaded but its frames are not built yet; retry later.
         return nil
     else
-        parent, portrait = self:GetParent(unit)
+        parent, portrait, parentForExecPosition = self:GetParent(unit)
+        compact = parentForExecPosition ~= nil and not self.db.profile[unit].unlock
+        test = test or (self.frames[unit] and self.frames[unit].testMode)
 
-        if self.db.profile[unit].unlock then
+        if self.db.profile[unit].unlock
+            or (test and compact and self:isArenaUnit(unit) and parent and not parent:IsVisible()) then
             parent = UIParent
         end
     end
@@ -570,6 +612,8 @@ function BigAuras:getOrCreate(unit)
     if parent and frame:GetParent() ~= parent then
         frame:SetParent(parent)
     end
+
+    frame.compact = compact
 
     if frame.db.unlock or parent == UIParent then
         frame:ClearAllPoints()
@@ -645,19 +689,25 @@ function BigAuras:getOrCreate(unit)
             end
         else
             if parentForExecPosition then
+                frame:ClearAllPoints()
                 frame:SetFrameLevel(parentForExecPosition:GetFrameLevel() + 10)
                 frame:SetScale(parentForExecPosition:GetScale())
                 frame:SetAllPoints(parentForExecPosition)
 
+                frame.Cooldown:ClearAllPoints()
                 frame.Cooldown:SetAllPoints(parentForExecPosition)
-                frame.CircuitCooldown.SetAllPoints(parentForExecPosition)
+                frame.CircuitCooldown:ClearAllPoints()
+                frame.CircuitCooldown:SetAllPoints(parentForExecPosition)
             else
+                frame:ClearAllPoints()
                 frame:SetFrameLevel(parent:GetFrameLevel() + 10)
                 frame:SetScale(parent:GetScale())
                 frame:SetAllPoints(parent)
 
+                frame.Cooldown:ClearAllPoints()
                 frame.Cooldown:SetAllPoints(parent)
-                frame.CircuitCooldown.SetAllPoints(parent)
+                frame.CircuitCooldown:ClearAllPoints()
+                frame.CircuitCooldown:SetAllPoints(parent)
             end
         end
     end
@@ -673,7 +723,7 @@ function BigAuras:getOrCreate(unit)
         ) or
         (frame.db.unlock and not frame.db.showSwipe)
     then
-        if self:isArenaUnit(frame.unit) and not self:support_s_Arena() then
+        if (self:isArenaUnit(frame.unit) and not self:support_s_Arena()) or frame.compact then
             --dump
         else
             frame.Cooldown:Hide()
@@ -749,6 +799,26 @@ function BigAuras:GetParent(unit)
         return arenaFrame, arenaFrame.ClassIcon
     end
 
+    -- Dragonflight base UI: arena frames and raid-style party frames are the
+    -- compact unit frames (CompactArenaFrame / CompactPartyFrame). Attach the
+    -- aura to the member frame's debuff / center-icon slot, like Sirus did.
+    if anchor == "Blizzard" and EditModeManagerFrame then
+        local useCompact
+        if self:isArenaUnit(unit) then
+            useCompact = not (IsAddOnLoaded("sArena") or IsAddOnLoaded("sArena_SirusReborn") or IsAddOnLoaded("Gladdy"))
+        elseif unit:match("^party%d$") then
+            local useRaidStyle = EditModeManagerFrame.UseRaidStylePartyFrames
+            useCompact = type(useRaidStyle) == "function" and EditModeManagerFrame:UseRaidStylePartyFrames()
+        end
+
+        if useCompact then
+            local member, slot = self:GetCompactFrame(unit)
+            if member then
+                return member, nil, slot
+            end
+        end
+    end
+
     -- Attach party units to the compact party/raid frame instead of the old
     -- PartyMemberFrame portraits. The frame is anchored to BOTTOMLEFT below.
     if anchor == "BlizzardRaid" then
@@ -815,6 +885,23 @@ function BigAuras:GetParent(unit)
     return parent, portrait
 end
 
+function BigAuras:GetCompactFrame(unit)
+    local id = tonumber(unit:match("^arena(%d)$"))
+
+    if id and CompactArenaFrame then
+        local member = CompactArenaFrame.memberUnitFrames and CompactArenaFrame.memberUnitFrames[id]
+        if member then
+            return member, member.DebuffFrame
+        end
+    elseif unit:match("^party%d$") and CompactPartyFrame and CompactPartyFrame.memberUnitFrames then
+        for _, member in ipairs(CompactPartyFrame.memberUnitFrames) do
+            if member.unit == unit then
+                return member, member.centerStatusIcon
+            end
+        end
+    end
+end
+
 -- Returns the sArena Reloaded arena frame for "arena1".."arena5", or nil.
 function BigAuras:GetSArenaFrame(unit)
     if not unit or not self:isArenaUnit(unit) then return end
@@ -870,6 +957,10 @@ function BigAuras:GetSpellDataBySpellID(unit, targetSpellID)
 
         if _spell.parent then
             _spell = profile.spells[_spell.parent]
+
+            if not _spell then
+                return nil
+            end
         end
 
         _spellData = {

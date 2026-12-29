@@ -1144,7 +1144,7 @@ local function RunTestUnit(unit)
     if InCombatLockdown() or instanceType == "arena" then
         return
     end
-    local frame = BigAuras:getOrCreate(unit)
+    local frame = BigAuras:getOrCreate(unit, true)
     if not frame then
         return
     end
@@ -1155,7 +1155,7 @@ local function RunTestUnit(unit)
         and "Interface\\Icons\\inv_jewelry_trinketpvp_02"
         or "Interface\\Icons\\inv_jewelry_trinketpvp_01"
     if not frame.testMode then
-        if frame.db.unlock or (BigAuras:isArenaUnit(unit) and (BigAuras:support_s_Arena() or BigAuras:IsGladdyLoaded())) then
+        if frame.db.unlock or frame.compact or (BigAuras:isArenaUnit(unit) and (BigAuras:support_s_Arena() or BigAuras:IsGladdyLoaded())) then
             frame.Icon:SetTexture(texturePath)
         else
             SetPortraitToTexture(frame.Icon, texturePath)
@@ -1169,6 +1169,7 @@ local function RunTestUnit(unit)
         frame.testMode = false
         frame:Hide()
         frame.UnitText:Hide()
+        BigAuras:getOrCreate(unit)
     end
     if frame.db.unlock and frame.testMode then
         frame:SetMovable(true)
