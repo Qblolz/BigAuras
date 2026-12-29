@@ -541,8 +541,7 @@ function BigAuras:IsUsingArenaFrameProvider(unit)
     return IsAddOnLoaded("Gladdy") and true or false
 end
 
-local function GetClassicUIBorderTexture(unit)
-    if not IsAddOnLoaded("ClassicUI") then return nil end
+local function GetUnitFrameBorderTexture(unit)
     local unitFrame
     if unit == "player" then
         unitFrame = _G.PlayerFrame
@@ -554,12 +553,12 @@ local function GetClassicUIBorderTexture(unit)
     return unitFrame and unitFrame.borderTexture
 end
 
--- ClassicUI skins the frame border texture (the dragon ring around the
--- portrait) on TargetFrameContainer/PlayerFrameContainer. Move it onto a host
--- frame above the aura so the ring still frames the icon instead of being
--- covered by it.
-local function RaiseClassicUIBorderAbove(unit, auraFrame, container)
-    local texture = GetClassicUIBorderTexture(unit)
+-- Both the DF UI and ClassicUI skins draw the portrait ring/frame border as
+-- the frame's borderTexture on TargetFrameContainer/PlayerFrameContainer.
+-- Move it onto a host frame above the aura so the ring still frames the icon
+-- instead of being covered by it.
+local function RaiseUnitFrameBorderAbove(unit, auraFrame, container)
+    local texture = GetUnitFrameBorderTexture(unit)
     if not texture or not container then return nil end
 
     local host = container.BigAurasBorderHost
@@ -724,24 +723,9 @@ function BigAuras:getOrCreate(unit, test)
                 -- icon texture is rendered underneath the portrait on 5.4.8.
                 frame:SetFrameLevel(parent:GetFrameLevel() + 1)
                 frame:SetScale(parent:GetScale())
+                frame:SetAllPoints(portrait)
 
-                -- The DF UI portrait ring is a little wider than the native
-                -- Portrait texture; nudge the aura slightly outward so its
-                -- edge does not leave a visible border inside that ring.
-                local isDFPortrait = unit == "player" or unit == "pet"
-                    or unit == "target" or unit == "focus"
-                if isDFPortrait and not IsAddOnLoaded("ClassicUI") then
-                    local width = portrait:GetWidth() or 0
-                    local height = portrait:GetHeight() or 0
-                    local pad = math.max(1, math.min(width, height) * 0.03)
-                    frame:ClearAllPoints()
-                    frame:SetPoint("TOPLEFT", portrait, "TOPLEFT", -pad, pad)
-                    frame:SetPoint("BOTTOMRIGHT", portrait, "BOTTOMRIGHT", pad, -pad)
-                else
-                    frame:SetAllPoints(portrait)
-                end
-
-                local borderHost = RaiseClassicUIBorderAbove(unit, frame, parent)
+                local borderHost = RaiseUnitFrameBorderAbove(unit, frame, parent)
                 RaiseUnitLevelTextAbove(unit, frame, borderHost)
             end
 
