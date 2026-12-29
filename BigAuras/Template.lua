@@ -541,6 +541,28 @@ function BigAuras:IsUsingArenaFrameProvider(unit)
     return IsAddOnLoaded("Gladdy") and true or false
 end
 
+-- Keep the unit frame's level number above the aura overlay (ClassicUI and
+-- the DF unit frames place LevelText on TargetFrameContentMain /
+-- PlayerFrameContentMain, which otherwise shares the aura frame's level).
+local function RaiseUnitLevelTextAbove(unit, auraFrame)
+    local levelText
+    if unit == "player" then
+        levelText = _G.PlayerLevelText
+    elseif unit == "target" then
+        levelText = _G.TargetFrame and _G.TargetFrame.levelText
+    elseif unit == "focus" then
+        levelText = _G.FocusFrame and _G.FocusFrame.levelText
+    end
+
+    local parent = levelText and levelText.GetParent and levelText:GetParent()
+    if parent and parent.SetFrameLevel then
+        local wanted = auraFrame:GetFrameLevel() + 1
+        if parent:GetFrameLevel() < wanted then
+            parent:SetFrameLevel(wanted)
+        end
+    end
+end
+
 function BigAuras:getOrCreate(unit, test)
     if not self.db.profile[unit].enable then
         return
@@ -654,15 +676,14 @@ function BigAuras:getOrCreate(unit, test)
             else
                 portrait:SetDrawLayer("BACKGROUND")
 
-                -- Keep the aura frame above the unit frame's portrait textures
-                -- and above nested content frames (ClassicUI/DF UI place the
-                -- target/focus/player level text on TargetFrameContentMain, one
-                -- level above the portrait's parent container). At parent level
-                -- + 0 the cooldown child remains visible, but the icon texture is
-                -- rendered underneath the portrait on 5.4.8.
-                frame:SetFrameLevel(parent:GetFrameLevel() + 5)
+                -- Keep the aura frame above the unit frame's portrait textures.
+                -- At parent level + 0 the cooldown child remains visible, but the
+                -- icon texture is rendered underneath the portrait on 5.4.8.
+                frame:SetFrameLevel(parent:GetFrameLevel() + 1)
                 frame:SetScale(parent:GetScale())
                 frame:SetAllPoints(portrait)
+
+                RaiseUnitLevelTextAbove(unit, frame)
             end
 
             if sArenaFrame then
