@@ -1,5 +1,5 @@
 ## Interface: 50400
-## X-SIRUS-VERSION: 2
+## X-SIRUS-VERSION: 8
 ## Title: BigAuras
 ## Author: Qblolz
 ## Notes: |@Version: 6@|
