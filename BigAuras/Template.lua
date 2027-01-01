@@ -716,11 +716,12 @@ function BigAuras:getOrCreate(unit, test)
                 frame:SetScale(1)
                 frame:SetAllPoints(portrait)
             else
-                portrait:SetDrawLayer("BACKGROUND")
-
-                -- Keep the aura frame above the unit frame's portrait textures.
-                -- At parent level + 0 the cooldown child remains visible, but the
-                -- icon texture is rendered underneath the portrait on 5.4.8.
+                -- Do not move the portrait to another draw layer: DragonUI (and
+                -- other unit frame skins) draw their background on top of a
+                -- lower portrait layer, which turns the portrait into a black
+                -- circle when no aura is shown. The aura frame is a child of
+                -- the portrait's parent at frame level + 1, which already puts
+                -- the icon and cooldown above the portrait on 5.4.8.
                 frame:SetFrameLevel(parent:GetFrameLevel() + 1)
                 frame:SetScale(parent:GetScale())
                 frame:SetAllPoints(portrait)

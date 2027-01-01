@@ -132,7 +132,7 @@ local function GetAddonVersion()
     if ok and version and version ~= "" then
         return version
     end
-    return "1.0.19"
+    return "1.0.20"
 end
 
 local SLICE = {
