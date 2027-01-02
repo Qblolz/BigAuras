@@ -1,9 +1,9 @@
 ## Interface: 50400
-## X-SIRUS-VERSION: 8
+## X-SIRUS-VERSION: 9
 ## Title: BigAuras
 ## Author: Qblolz
 ## Notes: |@Version: 6@|
-## Version: 1.0.20
+## Version: 1.0.21
 ## SavedVariables: BigAurasDB
 ## OptionalDeps: OmniCC, sArena, sArena_SirusReborn, Gladdy, Blizzard_ArenaUI
 ## X-Sirus-Update: https://github.com/Qblolz/BigAuras/tree/sirus_reborn/BigAuras

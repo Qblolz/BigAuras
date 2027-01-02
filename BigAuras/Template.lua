@@ -561,6 +561,14 @@ local function RaiseUnitFrameBorderAbove(unit, auraFrame, container)
     local texture = GetUnitFrameBorderTexture(unit)
     if not texture or not container then return nil end
 
+    -- ClassicUI already parents the unit frame border to a layer above the
+    -- bars and the aura frame. Keep it there: reparenting it into the host
+    -- below the bars makes Target/Focus bars draw over the classic frame.
+    local parent = texture.GetParent and texture:GetParent()
+    if parent and parent.GetFrameLevel and parent:GetFrameLevel() > auraFrame:GetFrameLevel() then
+        return parent
+    end
+
     local host = container.BigAurasBorderHost
     if not host then
         if InCombatLockdown() then return nil end
@@ -593,6 +601,11 @@ local function RaiseUnitLevelTextAbove(unit, auraFrame, borderHost)
 
     local parent = levelText and levelText.GetParent and levelText:GetParent()
     if parent and parent.SetFrameLevel then
+        -- ClassicUI already places the level text in the border layer above
+        -- the border texture; raising that layer is unnecessary.
+        if borderHost and parent == borderHost then
+            return
+        end
         local wanted = auraFrame:GetFrameLevel() + 1
         if borderHost and borderHost:GetFrameLevel() >= wanted then
             wanted = borderHost:GetFrameLevel() + 1
